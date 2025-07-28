@@ -20,6 +20,12 @@ export function Legend({ className = '' }: LegendProps) {
     { name: 'Small Sphere', description: 'Specialized exchanges (Deribit, Gate.io)', size: 1.0 }
   ];
 
+  const latencyColors = [
+    { range: '< 10ms', color: '#00FF00', description: 'Excellent latency' },
+    { range: '10-20ms', color: '#FFFF00', description: 'Good latency' },
+    { range: '> 20ms', color: '#FF0000', description: 'High latency' }
+  ];
+
   return (
     <div className={`bg-black/20 backdrop-blur-sm rounded-lg p-4 text-white ${className}`}>
       <h3 className="text-lg font-bold mb-3">Exchange Server Legend</h3>
@@ -77,12 +83,31 @@ export function Legend({ className = '' }: LegendProps) {
         </div>
       </div>
       
+      <div className="mt-4 space-y-2">
+        <div className="text-sm font-semibold mb-2">Latency Connections:</div>
+        {latencyColors.map((latency) => (
+          <div key={latency.range} className="flex items-center space-x-3">
+            <div 
+              className="w-4 h-4 rounded-full"
+              style={{ backgroundColor: latency.color }}
+            />
+            <div className="flex flex-col">
+              <span className="text-sm font-medium">{latency.range}</span>
+              <span className="text-xs text-gray-300">{latency.description}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      
       <div className="mt-4 text-xs text-gray-300">
         <p>• Hover over markers to see exchange details</p>
         <p>• Click markers for more information</p>
         <p>• Different sizes indicate exchange prominence</p>
         <p>• Shapes vary by cloud provider and exchange type</p>
         <p>• Status colors override cloud provider colors</p>
+        <p>• Animated connections show real-time latency</p>
+        <p>• Connections update every 5 seconds</p>
+        <p>• Offline exchanges don't participate in latency network</p>
       </div>
     </div>
   );

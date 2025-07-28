@@ -17,7 +17,6 @@ export function ExchangeMarker({ server, position, onClick, serverIndex = 0, tot
   const meshRef = useRef<THREE.Mesh>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
   const textGroupRef = useRef<THREE.Group>(null);
-  const arrowRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
   const { camera } = useThree();
   
@@ -89,9 +88,6 @@ export function ExchangeMarker({ server, position, onClick, serverIndex = 0, tot
       }
       if (textGroupRef.current) {
         textGroupRef.current.visible = isVisible && hovered;
-      }
-      if (arrowRef.current) {
-        arrowRef.current.visible = isVisible && totalServers > 1;
       }
     }
     
@@ -183,14 +179,6 @@ export function ExchangeMarker({ server, position, onClick, serverIndex = 0, tot
 
   return (
     <group position={finalPosition}>
-      {/* Arrow indicator for multiple servers */}
-      {totalServers > 1 && (
-        <mesh ref={arrowRef} position={[0, -0.1, 0]}>
-          <coneGeometry args={[0.02, 0.08, 8]} />
-          <meshBasicMaterial color="#FFFFFF" transparent opacity={0.7} />
-        </mesh>
-      )}
-      
       {/* Main marker */}
       <mesh
         ref={meshRef}

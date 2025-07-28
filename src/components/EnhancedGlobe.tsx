@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Text } from '@react-three/drei';
 import { ExchangeMarker } from './ExchangeMarker';
+import { LatencyManager } from './LatencyManager';
 import { exchangeServers } from '@/data/exchangeServers';
 import { latLngToVector3 } from '@/utils/coordinates';
 
@@ -52,6 +53,12 @@ export function EnhancedGlobe({ onServerClick }: EnhancedGlobeProps) {
           opacity={0.1}
         />
       </mesh>
+      
+      {/* Real-time latency connections */}
+      <LatencyManager 
+        servers={exchangeServers}
+        isVisible={true}
+      />
       
       {/* Exchange server markers */}
       {exchangeServers.map((server) => {

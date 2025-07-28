@@ -43,7 +43,9 @@ export default function Home() {
           <directionalLight position={[5, 3, 5]} intensity={0.8} />
           <pointLight position={[-5, -3, -5]} intensity={0.3} />
           
-          <EnhancedGlobe onServerClick={handleServerClick} />
+          <EnhancedGlobe 
+            onServerClick={handleServerClick} 
+          />
           <CameraControls 
             // autoRotate={!isModalOpen} 
             autoRotate={false}
