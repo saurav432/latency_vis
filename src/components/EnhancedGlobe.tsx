@@ -9,7 +9,7 @@ import { exchangeServers, ExchangeServer } from '@/data/exchangeServers';
 import { latLngToVector3 } from '@/utils/coordinates';
 
 interface EnhancedGlobeProps {
-  onServerClick?: (server: any) => void;
+  onServerClick?: (server: ExchangeServer) => void;
   servers?: ExchangeServer[];
   showRealTimeConnections?: boolean;
   onHistoricalChart?: (fromServer: ExchangeServer, toServer: ExchangeServer) => void;

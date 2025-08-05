@@ -52,7 +52,7 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
 
   return (
     <div className={`bg-black/20 backdrop-blur-sm rounded-lg text-white ${className}`}>
-      {/* Mobile Toggle */}
+    
       <div className="md:hidden p-4">
         <button
           onClick={() => setIsOpen(!isOpen)}
@@ -62,11 +62,11 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
         </button>
       </div>
 
-      {/* Desktop always visible, mobile toggle */}
+      
       <div className={`${isOpen ? 'block' : 'hidden'} md:block p-4 space-y-6`}>
         <h3 className="text-lg font-bold">Interactive Controls</h3>
 
-        {/* Search */}
+       
         <div>
           <label className="block text-sm font-medium mb-2">Search Exchanges</label>
           <input
@@ -78,7 +78,6 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
           />
         </div>
 
-        {/* Cloud Provider Filter */}
         <div>
           <label className="block text-sm font-medium mb-2">Cloud Providers</label>
           <div className="space-y-2">
@@ -101,7 +100,7 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
           </div>
         </div>
 
-        {/* Latency Range */}
+     
         <div>
           <label className="block text-sm font-medium mb-2">
             Latency Threshold: {filters.latencyThreshold}ms
@@ -116,7 +115,7 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
           />
         </div>
 
-        {/* Status Filter */}
+      
         <div>
           <label className="block text-sm font-medium mb-2">Server Status</label>
           <div className="space-y-2">
@@ -139,7 +138,7 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
           </div>
         </div>
 
-        {/* Visualization Layers */}
+        
         <div>
           <label className="block text-sm font-medium mb-2">Visualization Layers</label>
           <div className="space-y-2">
