@@ -27,8 +27,11 @@ export function CameraControls({
   useEffect(() => {
     if (controlsRef.current) {
       controlsRef.current.target.set(0, 0, 0);
+      // Constrain to equator plane only (no vertical tilting)
+      controlsRef.current.minPolarAngle = Math.PI / 2; // 90 degrees - equator
+      controlsRef.current.maxPolarAngle = Math.PI / 2; // 90 degrees - equator
       controlsRef.current.update();
-        }
+    }
   }, []);
 
   useFrame(() => {
@@ -52,6 +55,9 @@ export function CameraControls({
       maxDistance={maxDistance}
       dampingFactor={0.05}
       enableDamping={true}
+      // Constrain to equator plane only - allows rotation around axis and equator
+      minPolarAngle={Math.PI / 2}
+      maxPolarAngle={Math.PI / 2}
     />
   );
 } 

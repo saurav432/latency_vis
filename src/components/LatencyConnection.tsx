@@ -3,6 +3,7 @@ import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ExchangeServer } from '@/data/exchangeServers';
+import { latLngToVector3 } from '@/utils/coordinates';
 
 interface LatencyConnectionProps {
   fromServer: ExchangeServer;
@@ -15,26 +16,14 @@ export function LatencyConnection({ fromServer, toServer, latency, isVisible }: 
   const lineRef = useRef<THREE.Mesh>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
   
-  // Calculate positions
+  // Calculate positions using the corrected coordinate function
   const fromPosition = useMemo(() => {
-    const { lat, lng } = fromServer.coordinates;
-    const radius = 1.5;
-    const latRad = lat * Math.PI / 180;
-    const lngRad = lng * Math.PI / 180;
-    const x = radius * Math.cos(latRad) * Math.cos(lngRad);
-    const y = radius * Math.sin(latRad);
-    const z = radius * Math.cos(latRad) * Math.sin(lngRad);
+    const [x, y, z] = latLngToVector3(fromServer.coordinates.lat, fromServer.coordinates.lng, 1.5);
     return new THREE.Vector3(x, y, z);
   }, [fromServer.coordinates]);
 
   const toPosition = useMemo(() => {
-    const { lat, lng } = toServer.coordinates;
-    const radius = 1.5;
-    const latRad = lat * Math.PI / 180;
-    const lngRad = lng * Math.PI / 180;
-    const x = radius * Math.cos(latRad) * Math.cos(lngRad);
-    const y = radius * Math.sin(latRad);
-    const z = radius * Math.cos(latRad) * Math.sin(lngRad);
+    const [x, y, z] = latLngToVector3(toServer.coordinates.lat, toServer.coordinates.lng, 1.5);
     return new THREE.Vector3(x, y, z);
   }, [toServer.coordinates]);
 
