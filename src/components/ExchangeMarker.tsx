@@ -52,63 +52,57 @@ export function ExchangeMarker({
     basePosition[2] + arrowOffset[2],
   ];
 
-  const shapeProps = useMemo(() => {
-    const sizeMultiplier = {
-      binance: 1.2,
-      okx: 1.0,
-      bybit: 1.1,
-      coinbase: 1.2,
-      kraken: 1.0,
-      bitfinex: 1.1,
-      kucoin: 1.0,
-      huobi: 1.1,
-      'gate-io': 1.0, // Fixed: was 'gate'
-      mexc: 1.1,
-      bitget: 1.0,
-    }[server.id] ?? 1.0;
-
-    const baseSize = hovered ? 0.08 : 0.05;
-    const size = baseSize * sizeMultiplier;
-
-    // Color logic - match legend descriptions
-    let color;
-    if (server.status === 'maintenance') {
-      color = '#FFD700';
-    } else if (server.status === 'offline') {
-      color = '#FF0000';
-    } else {
-      // Match legend: Large Sphere (AWS major), Medium Torus (GCP), Small Octahedron (AWS small)
-      if (server.cloudProvider === 'AWS' && sizeMultiplier >= 1.2) {
-        color = '#FF9900'; // Large AWS (Binance, Coinbase)
-      } else if (server.cloudProvider === 'GCP') {
-        color = '#34A853'; // Medium GCP (torus)
-      } else if (server.cloudProvider === 'AWS' && sizeMultiplier < 1.2) {
-        color = '#FF6B35'; // Small AWS (octahedron)
-      } else if (server.cloudProvider === 'Azure') {
-        color = '#0078D4'; // Azure (cylinder)
-      } else {
-        color = '#666666'; // Other
-      }
-    }
-
-    // Shape logic - match legend descriptions
-    let shape;
-    if (server.cloudProvider === 'GCP') {
-      shape = 'ring'; // Medium GCP exchanges get ring
-    } else if (server.cloudProvider === 'AWS' && sizeMultiplier < 1.2) {
-      shape = 'octahedron'; // Small AWS exchanges get octahedron
-    } else if (server.cloudProvider === 'Azure') {
-      shape = 'cylinder'; // Azure exchanges get cylinder
-    } else {
-      shape = 'sphere'; // Large AWS and others get sphere
-    }
-
-    return {
-      size,
-      color,
-      shape,
+  const sizeMultiplier = useMemo(() => {
+    const multipliers: { [key: string]: number } = {
+      'binance': 1.2,
+      'coinbase': 1.2,
+      'kraken': 1.1,
+      'okx': 1.0,
+      'bybit': 1.0,
+      'deribit': 1.0,
+      'bitfinex': 0.9,
+      'kucoin': 0.9,
+      'huobi': 0.9,
+      'gate-io': 1.0,
     };
-  }, [hovered, server]);
+    return multipliers[server.id] || 1.0;
+  }, [server.id]);
+
+  const color = useMemo(() => {
+    let color = '#666666';
+
+    if (server.cloudProvider === 'AWS') {
+      if (['binance', 'coinbase'].includes(server.id)) {
+        color = '#FF9900';
+      } else {
+        color = '#FF6B35';
+      }
+    } else if (server.cloudProvider === 'GCP') {
+      color = '#34A853';
+    } else if (server.cloudProvider === 'Azure') {
+      color = '#0078D4';
+    } else {
+      color = '#666666';
+    }
+
+    return color;
+  }, [server.cloudProvider, server.id]);
+
+  const shape = useMemo(() => {
+    let shape = 'sphere';
+
+    if (server.cloudProvider === 'GCP') {
+      shape = 'ring';
+    } else if (server.cloudProvider === 'AWS' && !['binance', 'coinbase'].includes(server.id)) {
+      shape = 'octahedron';
+    } else if (server.cloudProvider === 'Azure') {
+      shape = 'cylinder';
+    } else {
+      shape = 'sphere';
+    }
+
+    return shape;
+  }, [server.cloudProvider, server.id]);
 
   const getSignalStrength = (latency?: number) => {
     if (latency === undefined) return { bars: 0, color: '#CCCCCC' };
@@ -144,12 +138,12 @@ export function ExchangeMarker({
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
       >
-        {shapeProps.shape === 'sphere' && <sphereGeometry args={[shapeProps.size, 16, 16]} />}
-        {shapeProps.shape === 'box' && <boxGeometry args={[shapeProps.size, shapeProps.size, shapeProps.size]} />}
-        {shapeProps.shape === 'cylinder' && <cylinderGeometry args={[shapeProps.size / 2, shapeProps.size / 2, shapeProps.size, 8]} />}
-        {shapeProps.shape === 'octahedron' && <octahedronGeometry args={[shapeProps.size, 0]} />}
-        {shapeProps.shape === 'ring' && <torusGeometry args={[shapeProps.size / 2, shapeProps.size / 10, 16, 100]} />}
-        <meshStandardMaterial color={shapeProps.color} emissive={shapeProps.color} emissiveIntensity={0.3} />
+        {shape === 'sphere' && <sphereGeometry args={[sizeMultiplier * 0.05, 16, 16]} />}
+        {shape === 'box' && <boxGeometry args={[sizeMultiplier * 0.05, sizeMultiplier * 0.05, sizeMultiplier * 0.05]} />}
+        {shape === 'cylinder' && <cylinderGeometry args={[sizeMultiplier * 0.025, sizeMultiplier * 0.025, sizeMultiplier * 0.05, 8]} />}
+        {shape === 'octahedron' && <octahedronGeometry args={[sizeMultiplier * 0.05, 0]} />}
+        {shape === 'ring' && <torusGeometry args={[sizeMultiplier * 0.025, sizeMultiplier * 0.005, 16, 100]} />}
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.3} />
       </mesh>
 
       {hovered && (

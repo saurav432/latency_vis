@@ -17,23 +17,22 @@ interface HistoricalLatencyChartProps {
 export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }: HistoricalLatencyChartProps) {
   const [timeRange, setTimeRange] = useState<'1h' | '24h' | '7d' | '30d'>('24h');
   
-  // Generate mock historical data
   const historicalData = useMemo(() => {
     const now = Date.now();
     const dataPoints: LatencyDataPoint[] = [];
     const intervals = {
-      '1h': 60 * 1000, // 1 minute intervals
-      '24h': 5 * 60 * 1000, // 5 minute intervals
-      '7d': 30 * 60 * 1000, // 30 minute intervals
-      '30d': 2 * 60 * 60 * 1000, // 2 hour intervals
+      '1h': 60 * 1000,
+      '24h': 5 * 60 * 1000,
+      '7d': 30 * 60 * 1000,
+      '30d': 2 * 60 * 60 * 1000,
     };
     
     const interval = intervals[timeRange];
-    const baseLatency = Math.random() * 20 + 10; // Base latency between 10-30ms
+    const baseLatency = Math.random() * 20 + 10;
     
     for (let i = 0; i < 100; i++) {
       const timestamp = now - (100 - i) * interval;
-      const variation = (Math.random() - 0.5) * 10; // ±5ms variation
+      const variation = (Math.random() - 0.5) * 10;
       dataPoints.push({
         timestamp,
         latency: Math.max(5, baseLatency + variation),
@@ -43,7 +42,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
     return dataPoints;
   }, [timeRange]);
 
-  // Calculate statistics
   const stats = useMemo(() => {
     const latencies = historicalData.map(d => d.latency);
     return {
@@ -115,7 +113,7 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
         <div className="p-6">
           <div className="h-64 bg-gray-50 rounded-lg border flex items-end justify-between p-4">
             {historicalData.map((point, index) => {
-              const height = (point.latency / 40) * 100; // Scale to max 40ms
+              const height = (point.latency / 40) * 100;
               const color = point.latency < 15 ? '#10B981' : point.latency < 25 ? '#F59E0B' : '#EF4444';
               
               return (

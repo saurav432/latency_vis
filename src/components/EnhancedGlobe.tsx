@@ -23,7 +23,6 @@ export function EnhancedGlobe({
 }: EnhancedGlobeProps) {
   const globeRef = useRef<THREE.Mesh>(null);
   
-  // Group servers by location to calculate indices
   const serversByLocation = useMemo(() => {
     const groups: { [key: string]: typeof servers } = {};
     
@@ -37,12 +36,9 @@ export function EnhancedGlobe({
     
     return groups;
   }, [servers]);
-  
-  // Removed globe rotation to keep markers static
 
   return (
     <group>
-      {/* Earth sphere */}
       <mesh ref={globeRef}>
         <sphereGeometry args={[1.5, 64, 64]} />
         <meshStandardMaterial
@@ -52,7 +48,6 @@ export function EnhancedGlobe({
         />
       </mesh>
       
-      {/* Atmosphere glow */}
       <mesh>
         <sphereGeometry args={[1.52, 64, 64]} />
         <meshBasicMaterial 
@@ -62,7 +57,6 @@ export function EnhancedGlobe({
         />
       </mesh>
       
-      {/* Real-time latency connections */}
       {showRealTimeConnections && (
         <LatencyManager 
           servers={servers}
@@ -70,7 +64,6 @@ export function EnhancedGlobe({
         />
       )}
       
-      {/* Exchange server markers */}
       {servers.map((server) => {
         const position = latLngToVector3(server.coordinates.lat, server.coordinates.lng, 1.5);
         const locationKey = `${server.coordinates.lat},${server.coordinates.lng}`;
@@ -89,16 +82,6 @@ export function EnhancedGlobe({
           />
         );
       })}
-      
-      {/* Grid lines for reference (optional) */}
-      {/* <group>
-        {Array.from({ length: 18 }, (_, i) => (
-          <mesh key={`lat-${i}`}>
-            <ringGeometry args={[1.5, 1.5, 32]} />
-            <meshBasicMaterial color="#ffffff" transparent opacity={0.1} />
-          </mesh>
-        ))}
-      </group> */}
     </group>
   );
 } 

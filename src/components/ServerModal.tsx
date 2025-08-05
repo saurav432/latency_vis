@@ -16,16 +16,15 @@ interface HistoricalDataPoint {
 export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
   const [timeRange, setTimeRange] = useState<'1h' | '24h' | '7d'>('24h');
 
-  // Generate mock historical data for the server
   const historicalData = useMemo(() => {
     if (!server) return [];
     
     const now = Date.now();
     const dataPoints: HistoricalDataPoint[] = [];
     const intervals = {
-      '1h': 60 * 1000, // 1 minute intervals
-      '24h': 5 * 60 * 1000, // 5 minute intervals
-      '7d': 30 * 60 * 1000, // 30 minute intervals
+      '1h': 60 * 1000,
+      '24h': 5 * 60 * 1000,
+      '7d': 30 * 60 * 1000,
     };
     
     const interval = intervals[timeRange];
@@ -33,7 +32,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
     
     for (let i = 0; i < 50; i++) {
       const timestamp = now - (50 - i) * interval;
-      const variation = (Math.random() - 0.5) * 8; // ±4ms variation
+      const variation = (Math.random() - 0.5) * 8;
       dataPoints.push({
         timestamp,
         latency: Math.max(5, baseLatency + variation),
@@ -43,7 +42,6 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
     return dataPoints;
   }, [server, timeRange]);
 
-  // Calculate statistics
   const stats = useMemo(() => {
     if (historicalData.length === 0) return { min: 0, max: 0, avg: 0 };
     
@@ -163,7 +161,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
           {/* Mini Chart */}
           <div className="h-32 bg-white/5 rounded-lg border border-white/10 flex items-end justify-between p-3">
             {historicalData.map((point, index) => {
-              const height = (point.latency / 40) * 100; // Scale to max 40ms
+              const height = (point.latency / 40) * 100;
               const color = point.latency < 15 ? '#10B981' : point.latency < 25 ? '#F59E0B' : '#EF4444';
               
               return (

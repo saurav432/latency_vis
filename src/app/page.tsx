@@ -18,7 +18,6 @@ export default function Home() {
     toServer: ExchangeServer | null;
   }>({ isOpen: false, fromServer: null, toServer: null });
   
-  // Filter and layer state
   const [filters, setFilters] = useState<FilterSettings>({
     cloudProviders: ['AWS', 'GCP', 'Azure'],
     latencyThreshold: 50,
@@ -30,21 +29,16 @@ export default function Home() {
   });
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Filter servers based on current filters and search
   const filteredServers = useMemo(() => {
     return exchangeServers.filter(server => {
-      // Cloud provider filter
       if (!filters.cloudProviders.includes(server.cloudProvider)) return false;
       
-      // Status filter
       if (!filters.status.includes(server.status)) return false;
       
-      // Latency threshold filter
       if (server.latency && server.latency > filters.latencyThreshold) {
         return false;
       }
       
-      // Search filter
       if (searchTerm) {
         const searchLower = searchTerm.toLowerCase();
         const matchesSearch = 
@@ -109,7 +103,6 @@ export default function Home() {
           
         </Canvas>
         
-        {/* Control Panel - Top Left */}
         <div className="absolute top-4 left-4 max-w-xs">
           <ControlPanel 
             onFilterChange={setFilters}
@@ -118,30 +111,31 @@ export default function Home() {
           />
         </div>
         
-        {/* Legend - Top Right */}
         <div className="absolute top-4 right-4">
           <Legend />
         </div>
+        
+        <div className="absolute bottom-4 left-4 right-4">
+          <div className="bg-black/20 backdrop-blur-sm rounded-lg p-4 text-white text-center">
+            <p className="text-sm">
+              Click on exchange markers to view detailed information and historical latency data.
+            </p>
+          </div>
+        </div>
       </div>
       
-      {/* Server Modal */}
       <ServerModal 
         server={selectedServer}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
       />
       
-      {/* Historical Latency Chart */}
-      {historicalChart.isOpen && historicalChart.fromServer && historicalChart.toServer && (
-        <HistoricalLatencyChart
-          fromServer={historicalChart.fromServer}
-          toServer={historicalChart.toServer}
-          isOpen={historicalChart.isOpen}
-          onClose={handleCloseHistoricalChart}
-        />
-      )}
-      
-      <footer className="mt-12 text-white text-opacity-80">&copy; 2025 Cryptocurrency Exchange Topology</footer>
+      <HistoricalLatencyChart
+        fromServer={historicalChart.fromServer!}
+        toServer={historicalChart.toServer!}
+        isOpen={historicalChart.isOpen}
+        onClose={handleCloseHistoricalChart}
+      />
     </div>
   );
 }

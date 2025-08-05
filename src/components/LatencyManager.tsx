@@ -53,7 +53,6 @@ export function LatencyManager({ servers, isVisible }: LatencyManagerProps) {
       onlineExchanges.some(s => s.id === id)
     );
 
-    // Deribit-specific one-to-many
     const deribit = onlineExchanges.find(s => s.id === 'deribit');
     if (deribit) {
       onlineMajorExchanges.forEach(exchangeId => {
@@ -64,7 +63,6 @@ export function LatencyManager({ servers, isVisible }: LatencyManagerProps) {
             const cloudLatency = calculateCloudLatency(deribit, toServer);
             const totalLatency = baseLatency + cloudLatency;
 
-            // Dedupe check
             const exists = connections.some(
               (c) => c.fromServer.id === deribit.id && c.toServer.id === toServer.id
             );
@@ -76,7 +74,6 @@ export function LatencyManager({ servers, isVisible }: LatencyManagerProps) {
       });
     }
 
-    // Pairwise loop – also dedupe
     for (let i = 0; i < onlineMajorExchanges.length; i++) {
       for (let j = i + 1; j < onlineMajorExchanges.length; j++) {
         const fromServer = onlineExchanges.find(s => s.id === onlineMajorExchanges[i]);
