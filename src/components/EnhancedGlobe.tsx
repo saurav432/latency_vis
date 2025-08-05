@@ -5,21 +5,28 @@ import * as THREE from 'three';
 import { Text } from '@react-three/drei';
 import { ExchangeMarker } from './ExchangeMarker';
 import { LatencyManager } from './LatencyManager';
-import { exchangeServers } from '@/data/exchangeServers';
+import { exchangeServers, ExchangeServer } from '@/data/exchangeServers';
 import { latLngToVector3 } from '@/utils/coordinates';
 
 interface EnhancedGlobeProps {
   onServerClick?: (server: any) => void;
+  servers?: ExchangeServer[];
+  showRealTimeConnections?: boolean;
+  onHistoricalChart?: (fromServer: ExchangeServer, toServer: ExchangeServer) => void;
 }
 
-export function EnhancedGlobe({ onServerClick }: EnhancedGlobeProps) {
+export function EnhancedGlobe({ 
+  onServerClick, 
+  servers = exchangeServers,
+  showRealTimeConnections = true,
+  onHistoricalChart 
+}: EnhancedGlobeProps) {
   const globeRef = useRef<THREE.Mesh>(null);
   
-  // Group servers by location to calculate indices
   const serversByLocation = useMemo(() => {
-    const groups: { [key: string]: typeof exchangeServers } = {};
+    const groups: { [key: string]: typeof servers } = {};
     
-    exchangeServers.forEach(server => {
+    servers.forEach(server => {
       const locationKey = `${server.coordinates.lat},${server.coordinates.lng}`;
       if (!groups[locationKey]) {
         groups[locationKey] = [];
@@ -28,13 +35,10 @@ export function EnhancedGlobe({ onServerClick }: EnhancedGlobeProps) {
     });
     
     return groups;
-  }, []);
-  
-  // Removed globe rotation to keep markers static
+  }, [servers]);
 
   return (
     <group>
-      {/* Earth sphere */}
       <mesh ref={globeRef}>
         <sphereGeometry args={[1.5, 64, 64]} />
         <meshStandardMaterial
@@ -44,7 +48,6 @@ export function EnhancedGlobe({ onServerClick }: EnhancedGlobeProps) {
         />
       </mesh>
       
-      {/* Atmosphere glow */}
       <mesh>
         <sphereGeometry args={[1.52, 64, 64]} />
         <meshBasicMaterial 
@@ -54,14 +57,14 @@ export function EnhancedGlobe({ onServerClick }: EnhancedGlobeProps) {
         />
       </mesh>
       
-      {/* Real-time latency connections */}
-      <LatencyManager 
-        servers={exchangeServers}
-        isVisible={true}
-      />
+      {showRealTimeConnections && (
+        <LatencyManager 
+          servers={servers}
+          isVisible={true}
+        />
+      )}
       
-      {/* Exchange server markers */}
-      {exchangeServers.map((server) => {
+      {servers.map((server) => {
         const position = latLngToVector3(server.coordinates.lat, server.coordinates.lng, 1.5);
         const locationKey = `${server.coordinates.lat},${server.coordinates.lng}`;
         const serversInLocation = serversByLocation[locationKey];
@@ -79,16 +82,6 @@ export function EnhancedGlobe({ onServerClick }: EnhancedGlobeProps) {
           />
         );
       })}
-      
-      {/* Grid lines for reference (optional) */}
-      {/* <group>
-        {Array.from({ length: 18 }, (_, i) => (
-          <mesh key={`lat-${i}`}>
-            <ringGeometry args={[1.5, 1.5, 32]} />
-            <meshBasicMaterial color="#ffffff" transparent opacity={0.1} />
-          </mesh>
-        ))}
-      </group> */}
     </group>
   );
 } 

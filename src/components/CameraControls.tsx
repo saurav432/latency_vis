@@ -27,13 +27,14 @@ export function CameraControls({
   useEffect(() => {
     if (controlsRef.current) {
       controlsRef.current.target.set(0, 0, 0);
+      controlsRef.current.minPolarAngle = Math.PI / 2;
+      controlsRef.current.maxPolarAngle = Math.PI / 2;
       controlsRef.current.update();
-        }
+    }
   }, []);
 
   useFrame(() => {
     if (controlsRef.current) {
-      // Force update the controls when props change
       controlsRef.current.enabled = enableRotate;
       controlsRef.current.autoRotate = autoRotate;
       controlsRef.current.update();
@@ -52,6 +53,8 @@ export function CameraControls({
       maxDistance={maxDistance}
       dampingFactor={0.05}
       enableDamping={true}
+      minPolarAngle={Math.PI / 2}
+      maxPolarAngle={Math.PI / 2}
     />
   );
 } 
