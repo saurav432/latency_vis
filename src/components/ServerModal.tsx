@@ -58,7 +58,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999]" onClick={onClose}>
       <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 max-w-2xl w-full mx-4 text-white border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
+       
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-3">
             <div 
@@ -79,7 +79,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
           </button>
         </div>
 
-        {/* Server Details */}
+       
         <div className="space-y-4 mb-6">
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white/5 rounded-lg p-3">
@@ -127,7 +127,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
           )}
         </div>
 
-        {/* Historical Data Section */}
+        
         <div className="bg-white/5 rounded-lg p-4 mb-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold">Historical Latency Data</h3>
@@ -142,7 +142,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
             </select>
           </div>
 
-          {/* Statistics */}
+         
           <div className="grid grid-cols-3 gap-4 mb-4">
             <div className="text-center">
               <div className="text-2xl font-bold text-green-400">{stats.min.toFixed(1)}ms</div>
@@ -158,7 +158,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
             </div>
           </div>
 
-          {/* Mini Chart */}
+         
           <div className="h-32 bg-white/5 rounded-lg border border-white/10 flex items-end justify-between p-3">
             {historicalData.map((point, index) => {
               const height = (point.latency / 40) * 100;
@@ -178,7 +178,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
             })}
           </div>
           
-          {/* Chart Labels */}
+          
           <div className="flex justify-between text-xs text-gray-400 mt-2">
             <span>0ms</span>
             <span>20ms</span>
@@ -186,7 +186,7 @@ export function ServerModal({ server, isOpen, onClose }: ServerModalProps) {
           </div>
         </div>
 
-        {/* Footer */}
+        
         <div className="pt-4 border-t border-white/20 flex justify-end">
           <button 
             onClick={onClose}

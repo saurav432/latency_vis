@@ -21,6 +21,7 @@ export function CameraControls({
   minDistance = 2,
   maxDistance = 10
 }: CameraControlsProps) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const controlsRef = useRef<any>(null);
   const { camera } = useThree();
 

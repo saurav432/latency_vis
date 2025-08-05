@@ -19,7 +19,7 @@ export function Legend({ className = '' }: LegendProps) {
     { name: 'Large Sphere', description: 'Major AWS exchanges (Binance, Coinbase)', size: 1.2, color: '#FF9900', shape: 'sphere' },
     { name: 'Medium Ring', description: 'GCP exchanges (Bybit, Kraken, Huobi)', size: 1.0, color: '#34A853', shape: 'ring' },
     { name: 'Medium Cylinder', description: 'Azure exchanges (Bitfinex, MEXC)', size: 1.1, color: '#0078D4', shape: 'cylinder' },
-    { name: 'Small Octahedron', description: 'Small AWS exchanges (OKX, KuCoin, Gate.io, Bitget)', size: 1.0, color: '#FF6B35', shape: 'octahedron' }
+    { name: 'Small Octahedron', description: 'Small AWS exchanges (OKX, KuCoin, Gate&apos;.io, Bitget)', size: 1.0, color: '#FF6B35', shape: 'octahedron' }
   ];
 
   const latencyColors = [
@@ -28,9 +28,11 @@ export function Legend({ className = '' }: LegendProps) {
     { range: '> 20ms', color: '#FF0000', description: 'High latency' }
   ];
 
+  const octahedronClipPath = 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+
   return (
     <div className={`bg-black/20 backdrop-blur-sm rounded-lg p-4 text-white ${className}`}>
-      {/* Mobile Toggle Button */}
+     
       <div className="md:hidden mb-2">
         <button
           onClick={() => setIsOpen(prev => !prev)}
@@ -40,7 +42,6 @@ export function Legend({ className = '' }: LegendProps) {
         </button>
       </div>
 
-      {/* Content: always visible on desktop, toggle on mobile */}
       <div className={`${isOpen ? 'block' : 'hidden'} md:block space-y-4`}>
         <h3 className="text-lg font-bold">Exchange Server Legend</h3>
         
@@ -72,11 +73,10 @@ export function Legend({ className = '' }: LegendProps) {
                   backgroundColor: style.color
                 }}
               >
-                {/* Shape indicators */}
                 {style.shape === 'sphere' && <div className="w-full h-full rounded-full" style={{ backgroundColor: style.color }} />}
                 {style.shape === 'ring' && <div className="w-full h-full rounded-full border-2 border-white" style={{ backgroundColor: style.color }} />}
                 {style.shape === 'cylinder' && <div className="w-full h-full rounded-md" style={{ backgroundColor: style.color }} />}
-                {style.shape === 'octahedron' && <div className="w-full h-full transform rotate-45" style={{ backgroundColor: style.color, clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)' }} />}
+                {style.shape === 'octahedron' && <div className="w-full h-full transform rotate-45" style={{ backgroundColor: style.color, clipPath: octahedronClipPath }} />}
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-medium">{style.name}</span>
@@ -126,7 +126,7 @@ export function Legend({ className = '' }: LegendProps) {
           <p>• Status colors override cloud provider colors</p>
           <p>• Animated connections show real-time latency</p>
           <p>• Connections update every 5 seconds</p>
-          <p>• Offline exchanges don't participate in latency network</p>
+          <p>• Offline exchanges don&apos;t participate in latency network</p>
         </div>
       </div>
     </div>
