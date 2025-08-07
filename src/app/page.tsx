@@ -28,6 +28,8 @@ export default function Home() {
     realTimeConnections: true,
   });
   const [searchTerm, setSearchTerm] = useState('');
+  const [controlPanelOpen, setControlPanelOpen] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(false);
 
   const filteredServers = useMemo(() => {
     return exchangeServers.filter(server => {
@@ -71,9 +73,23 @@ export default function Home() {
     setHistoricalChart({ isOpen: false, fromServer: null, toServer: null });
   };
 
+  const handleControlPanelToggle = (isOpen: boolean) => {
+    setControlPanelOpen(isOpen);
+    if (isOpen) {
+      setLegendOpen(false); 
+    }
+  };
+
+  const handleLegendToggle = (isOpen: boolean) => {
+    setLegendOpen(isOpen);
+    if (isOpen) {
+      setControlPanelOpen(false); 
+    }
+  };
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-900 to-sky-400">
-      <h1 className="text-white text-4xl md:text-6xl font-bold mb-2">Cryptocurrency Exchange Topology</h1>
+      <h1 className="text-white text-4xl md:text-6xl font-bold mb-2 text-center">Cryptocurrency Exchange Topology</h1>
       <p className="text-white text-lg mb-8 text-center max-w-xl">
         Explore major cryptocurrency exchange server locations and their cloud infrastructure.
       </p>
@@ -82,6 +98,7 @@ export default function Home() {
         <Canvas 
           camera={{ position: [0, 0, 3], fov: 60 }}
           gl={{ antialias: true, alpha: true }}
+          className="w-full h-full"
         >
           <ambientLight intensity={0.4} />
           <directionalLight position={[5, 3, 5]} intensity={0.8} />
@@ -103,25 +120,41 @@ export default function Home() {
           
         </Canvas>
         
-        <div className="absolute top-4 left-4 max-w-xs">
+        <div className="absolute top-4 left-4 max-w-xs z-10 md:block hidden">
           <ControlPanel 
             onFilterChange={setFilters}
             onSearchChange={setSearchTerm}
             onLayerToggle={setLayers}
+            isOpen={controlPanelOpen}
+            onToggle={handleControlPanelToggle}
           />
         </div>
         
-        <div className="absolute top-4 right-4">
-          <Legend />
+        <div className="absolute top-4 right-4 z-10 md:block hidden">
+          <Legend 
+            isOpen={legendOpen}
+            onToggle={handleLegendToggle}
+          />
         </div>
         
-        <div className="absolute bottom-4 left-4 right-4">
-          <div className="bg-black/20 backdrop-blur-sm rounded-lg p-4 text-white text-center">
-            <p className="text-sm">
-              Click on exchange markers to view detailed information and historical latency data.
-            </p>
-          </div>
+        <div className="absolute top-4 left-1 z-10 md:hidden block" style={{ maxWidth: 'calc(50% - 4px)' }}>
+          <ControlPanel 
+            onFilterChange={setFilters}
+            onSearchChange={setSearchTerm}
+            onLayerToggle={setLayers}
+            isOpen={controlPanelOpen}
+            onToggle={handleControlPanelToggle}
+          />
         </div>
+        
+        <div className="absolute top-4 right-1 z-10 md:hidden block" style={{ maxWidth: 'calc(50% - 4px)' }}>
+          <Legend 
+            isOpen={legendOpen}
+            onToggle={handleLegendToggle}
+          />
+        </div>
+        
+      
       </div>
       
       <ServerModal 

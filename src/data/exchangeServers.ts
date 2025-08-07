@@ -15,7 +15,6 @@ export interface ExchangeServer {
 }
 
 export const exchangeServers: ExchangeServer[] = [
-  // Major Cryptocurrency Exchanges
   {
     id: 'binance',
     name: 'Binance',

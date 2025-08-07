@@ -1,12 +1,13 @@
 'use client';
 import { useState } from 'react';
-import { ExchangeServer } from '@/data/exchangeServers';
 
 interface ControlPanelProps {
   onFilterChange: (filters: FilterSettings) => void;
   onSearchChange: (search: string) => void;
   onLayerToggle: (layers: LayerSettings) => void;
   className?: string;
+  isOpen?: boolean;
+  onToggle?: (isOpen: boolean) => void;
 }
 
 export interface FilterSettings {
@@ -20,8 +21,16 @@ export interface LayerSettings {
   realTimeConnections: boolean;
 }
 
-export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, className = '' }: ControlPanelProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, className = '', isOpen: externalIsOpen, onToggle }: ControlPanelProps) {
+  const [internalIsOpen, setInternalIsOpen] = useState(false);
+  const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen;
+  const handleToggle = (newState: boolean) => {
+    if (onToggle) {
+      onToggle(newState);
+    } else {
+      setInternalIsOpen(newState);
+    }
+  };
   const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState<FilterSettings>({
     cloudProviders: ['AWS', 'GCP', 'Azure'],
@@ -55,8 +64,8 @@ export function ControlPanel({ onFilterChange, onSearchChange, onLayerToggle, cl
     
       <div className="md:hidden p-4">
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-full bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded text-left"
+          onClick={() => handleToggle(!isOpen)}
+          className="w-full bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded text-left text-sm"
         >
           {isOpen ? 'Hide Controls ▲' : 'Show Controls ▼'}
         </button>

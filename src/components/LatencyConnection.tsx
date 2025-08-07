@@ -79,16 +79,9 @@ export function LatencyConnection({ fromServer, toServer, latency, isVisible }: 
       
       const progress = (Math.sin(state.clock.elapsedTime * 1.5) + 1) / 2;
       const point = curve.getPointAt(progress);
-      pulseRef.current.position.copy(point);
-      
+      pulseRef.current.position.copy(point);  
       const scale = 0.5 + Math.sin(state.clock.elapsedTime * 3) * 0.3;
       pulseRef.current.scale.setScalar(scale);
-      
-      // if (progress > 0.8 && onConnectionActive) {
-      //   onConnectionActive(toServer.id, true);
-      // } else if (onConnectionActive) {
-      //   onConnectionActive(toServer.id, false);
-      // }
     }
   });
 
@@ -102,7 +95,7 @@ export function LatencyConnection({ fromServer, toServer, latency, isVisible }: 
 
   return (
     <group>
-      {/* Animated connection tube */}
+    
       <mesh ref={lineRef} geometry={tubeGeometry}>
         <meshBasicMaterial 
           color={color} 
@@ -111,7 +104,7 @@ export function LatencyConnection({ fromServer, toServer, latency, isVisible }: 
         />
       </mesh>
       
-      {/* Animated pulse effect */}
+      
       <mesh ref={pulseRef}>
         <sphereGeometry args={[pulseSize, 8, 8]} />
         <meshBasicMaterial 

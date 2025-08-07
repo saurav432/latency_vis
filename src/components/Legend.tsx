@@ -3,10 +3,21 @@ import { useState } from 'react';
 
 interface LegendProps {
   className?: string;
+  isOpen?: boolean;
+  onToggle?: (isOpen: boolean) => void;
 }
 
-export function Legend({ className = '' }: LegendProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function Legend({ className = '', isOpen: externalIsOpen, onToggle }: LegendProps) {
+  const [internalIsOpen, setInternalIsOpen] = useState(false);
+  
+  const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen;
+  const handleToggle = (newState: boolean) => {
+    if (onToggle) {
+      onToggle(newState);
+    } else {
+      setInternalIsOpen(newState);
+    }
+  };
 
   const cloudProviders = [
     { name: 'AWS', color: '#FF9900', shape: 'sphere' },
@@ -35,8 +46,8 @@ export function Legend({ className = '' }: LegendProps) {
      
       <div className="md:hidden mb-2">
         <button
-          onClick={() => setIsOpen(prev => !prev)}
-          className="bg-white/10 text-sm px-3 py-1 rounded hover:bg-white/20 transition w-full text-left"
+          onClick={() => handleToggle(!isOpen)}
+          className="bg-white/10 text-sm px-4 py-2 rounded hover:bg-white/20 transition w-full text-left"
         >
           {isOpen ? 'Hide Legend ▲' : 'Show Legend ▼'}
         </button>
