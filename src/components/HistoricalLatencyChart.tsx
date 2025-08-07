@@ -56,7 +56,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
         <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6">
           <div className="flex justify-between items-center">
             <div>
@@ -74,7 +73,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
           </div>
         </div>
 
-        {/* Controls */}
         <div className="p-6 border-b">
           <div className="flex gap-4 items-center">
             <label className="text-sm font-medium text-gray-700">Time Range:</label>
@@ -91,7 +89,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
           </div>
         </div>
 
-        {/* Statistics */}
         <div className="p-6 border-b bg-gray-50">
           <div className="grid grid-cols-3 gap-6">
             <div className="text-center">
@@ -109,7 +106,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
           </div>
         </div>
 
-        {/* Chart */}
         <div className="p-6">
           <div className="h-64 bg-gray-50 rounded-lg border flex items-end justify-between p-4">
             {historicalData.map((point, index) => {
@@ -130,7 +126,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
             })}
           </div>
           
-          {/* Chart Labels */}
           <div className="flex justify-between text-xs text-gray-500 mt-2">
             <span>0ms</span>
             <span>20ms</span>
@@ -138,7 +133,6 @@ export function HistoricalLatencyChart({ fromServer, toServer, isOpen, onClose }
           </div>
         </div>
 
-        {/* Footer */}
         <div className="p-6 bg-gray-50 border-t">
           <div className="text-sm text-gray-600">
             <p>• Data updates every 5 seconds</p>
